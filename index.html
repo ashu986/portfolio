@@ -3,37 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ashu Sharma | WordPress, Shopify & Full-Stack Web Developer</title>
+  <title>Aashu Sharma | Full Stack WordPress, Shopify & Web Developer</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --dark: #0f172a;
-      --slate: #475569;
-      --light-bg: #f8fafc;
-      --card-border: #e2e8f0;
+      --bhagwa: #ea580c;
+      --bhagwa-dark: #c2410c;
+      --bhagwa-light: #fff7ed;
+      --bhagwa-soft: #ffedd5;
+      --bhagwa-border: #fed7aa;
+      --bg-page: #fffaf5;
+      --dark: #1c1917;
+      --slate: #57534e;
     }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--dark);
-      background-color: #ffffff;
+      background-color: var(--bg-page);
       scroll-behavior: smooth;
     }
+    .text-bhagwa {
+      color: var(--bhagwa) !important;
+    }
+    .btn-bhagwa {
+      background-color: var(--bhagwa);
+      border-color: var(--bhagwa);
+      color: #ffffff;
+    }
+    .btn-bhagwa:hover {
+      background-color: var(--bhagwa-dark);
+      border-color: var(--bhagwa-dark);
+      color: #ffffff;
+    }
+    .btn-outline-bhagwa {
+      border: 1.5px solid var(--bhagwa);
+      color: var(--bhagwa);
+      background: transparent;
+    }
+    .btn-outline-bhagwa:hover {
+      background-color: var(--bhagwa);
+      color: #ffffff;
+    }
     .navbar {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 250, 245, 0.94);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--card-border);
+      border-bottom: 1px solid var(--bhagwa-border);
     }
     .hero-section {
-      background: radial-gradient(circle at top right, #eff6ff 0%, #ffffff 60%);
-      padding: 110px 0 80px;
+      background: radial-gradient(circle at top right, #ffedd5 0%, #fffaf5 65%);
+      padding: 115px 0 80px;
     }
     .badge-pill {
-      background: #dbeafe;
-      color: var(--primary-dark);
+      background: var(--bhagwa-soft);
+      color: var(--bhagwa-dark);
+      border: 1px solid var(--bhagwa-border);
       font-weight: 600;
       padding: 8px 16px;
       border-radius: 50px;
@@ -41,41 +66,48 @@
       display: inline-block;
     }
     .stat-card {
-      background: var(--light-bg);
-      border: 1px solid var(--card-border);
+      background: #ffffff;
+      border: 1px solid var(--bhagwa-border);
       border-radius: 16px;
-      padding: 24px;
+      padding: 24px 16px;
       text-align: center;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.05);
       transition: transform 0.2s ease;
     }
     .stat-card:hover {
       transform: translateY(-4px);
     }
     .stat-number {
-      font-size: 2rem;
+      font-size: 1.95rem;
       font-weight: 800;
-      color: var(--primary);
+      color: var(--bhagwa);
+    }
+    .section-soft {
+      background-color: var(--bhagwa-light);
+      border-top: 1px solid var(--bhagwa-border);
+      border-bottom: 1px solid var(--bhagwa-border);
     }
     .filter-btn {
-      border: 1px solid var(--card-border);
-      background: #fff;
+      border: 1px solid var(--bhagwa-border);
+      background: #ffffff;
       color: var(--slate);
       font-weight: 600;
-      padding: 8px 20px;
+      padding: 8px 22px;
       border-radius: 50px;
       margin: 4px;
       transition: all 0.2s;
     }
     .filter-btn.active, .filter-btn:hover {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      background: var(--bhagwa);
+      color: #ffffff;
+      border-color: var(--bhagwa);
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
     }
     .project-card {
-      border: 1px solid var(--card-border);
+      border: 1px solid var(--bhagwa-border);
       border-radius: 16px;
       overflow: hidden;
-      background: #fff;
+      background: #ffffff;
       height: 100%;
       display: flex;
       flex-direction: column;
@@ -83,14 +115,14 @@
     }
     .project-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 20px 25px -5px rgba(234, 88, 12, 0.12);
     }
     .project-thumb {
       height: 200px;
-      background: #e2e8f0;
+      background: var(--bhagwa-soft);
       position: relative;
       overflow: hidden;
-      border-bottom: 1px solid var(--card-border);
+      border-bottom: 1px solid var(--bhagwa-border);
     }
     .project-thumb img {
       width: 100%;
@@ -106,16 +138,16 @@
       position: absolute;
       top: 12px;
       right: 12px;
-      background: rgba(15, 23, 42, 0.85);
-      color: #fff;
+      background: rgba(28, 25, 23, 0.88);
+      color: #ffffff;
       font-size: 0.75rem;
       font-weight: 600;
       padding: 4px 12px;
       border-radius: 50px;
     }
     .skill-chip {
-      background: var(--light-bg);
-      border: 1px solid var(--card-border);
+      background: #ffffff;
+      border: 1px solid var(--bhagwa-border);
       padding: 10px 18px;
       border-radius: 12px;
       font-weight: 600;
@@ -124,12 +156,39 @@
       align-items: center;
       gap: 8px;
       margin: 6px;
+      box-shadow: 0 2px 6px rgba(234, 88, 12, 0.04);
+    }
+    .exp-card {
+      background: #ffffff;
+      border: 1px solid var(--bhagwa-border);
+      border-left: 4px solid var(--bhagwa);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.04);
     }
     .contact-box {
-      background: var(--dark);
-      color: #fff;
+      background: linear-gradient(135deg, #1c1917 0%, #292524 100%);
+      border: 1px solid var(--bhagwa-dark);
+      color: #ffffff;
       border-radius: 24px;
       padding: 48px;
+    }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .social-pill:hover {
+      background: var(--bhagwa);
+      color: #ffffff;
     }
     @media (max-width: 768px) {
       .contact-box { padding: 28px 20px; }
@@ -142,7 +201,7 @@
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg fixed-top">
     <div class="container">
-      <a class="navbar-brand fw-bold fs-4" href="#">Ashu<span class="text-primary">.dev</span></a>
+      <a class="navbar-brand fw-bold fs-4" href="#">Aashu<span class="text-bhagwa">.dev</span></a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -152,7 +211,7 @@
           <li class="nav-item"><a class="nav-link fw-medium" href="#skills">Skills</a></li>
           <li class="nav-item"><a class="nav-link fw-medium" href="#experience">Experience</a></li>
           <li class="nav-item">
-            <a class="btn btn-primary rounded-pill px-4 fw-semibold" href="#contact">Hire Me</a>
+            <a class="btn btn-bhagwa rounded-pill px-4 fw-semibold" href="#contact">Hire Me</a>
           </li>
         </ul>
       </div>
@@ -164,20 +223,36 @@
     <div class="container">
       <div class="row align-items-center g-5">
         <div class="col-lg-8">
-          <span class="badge-pill mb-3">Available for Full-Time & Freelance Projects</span>
+          <span class="badge-pill mb-3">
+            <i class="fa-solid fa-circle text-success me-1" style="font-size: 0.6rem;"></i>
+            Immediate Joiner • Full-Time & Freelance
+          </span>
           <h1 class="display-5 fw-bold mb-3" style="line-height: 1.2;">
-            Hi, I'm <span class="text-primary">Ashu Sharma</span>.<br />
-            WordPress, Shopify & Next.js Web Developer.
+            Hi, I'm <span class="text-bhagwa">Aashu Sharma</span>.<br />
+            Full Stack WordPress, Shopify & Web Developer.
           </h1>
-          <p class="lead text-secondary mb-4" style="max-width: 650px;">
-            Delhi-based Web Developer with hands-on experience delivering <strong>250+ WordPress</strong> websites, <strong>100+ Shopify</strong> e-commerce stores, custom payment/membership plugins, and modern <strong>Next.js / React</strong> web applications.
+          <p class="lead text-secondary mb-4" style="max-width: 660px;">
+            Delhi-based Web Developer with <strong>3+ years</strong> of hands-on experience delivering <strong>250+ WordPress</strong> websites, <strong>100+ Shopify Liquid</strong> stores, custom PHP/MySQL workflows, and modern <strong>Next.js & Bootstrap</strong> web applications.
           </p>
-          <div class="d-flex flex-wrap gap-3">
-            <a href="#projects" class="btn btn-primary btn-lg rounded-pill px-4 fw-semibold">
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="#projects" class="btn btn-bhagwa btn-lg rounded-pill px-4 fw-semibold">
               Explore Live Projects
             </a>
-            <a href="#contact" class="btn btn-outline-dark btn-lg rounded-pill px-4 fw-semibold">
-              <i class="fa-regular fa-envelope me-2"></i>Contact Me
+            <a href="https://wa.me/917409569805" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-lg rounded-pill px-4 fw-semibold">
+              <i class="fa-brands fa-whatsapp me-2"></i>WhatsApp Me
+            </a>
+          </div>
+          <div class="d-flex flex-wrap gap-3 small fw-semibold">
+            <a href="https://www.linkedin.com/in/aashu-sharma369" target="_blank" rel="noopener noreferrer" class="text-dark text-decoration-none">
+              <i class="fa-brands fa-linkedin text-bhagwa me-1"></i> LinkedIn
+            </a>
+            <span class="text-muted">•</span>
+            <a href="https://github.com/ashu986" target="_blank" rel="noopener noreferrer" class="text-dark text-decoration-none">
+              <i class="fa-brands fa-github text-bhagwa me-1"></i> GitHub
+            </a>
+            <span class="text-muted">•</span>
+            <a href="tel:+917409569805" class="text-dark text-decoration-none">
+              <i class="fa-solid fa-phone text-bhagwa me-1"></i> +91 7409569805
             </a>
           </div>
         </div>
@@ -214,16 +289,17 @@
   </section>
 
   <!-- Projects Section -->
-  <section id="projects" class="py-5 bg-light">
+  <section id="projects" class="py-5 section-soft">
     <div class="container py-4">
       <div class="text-center mb-4">
         <h2 class="fw-bold">Featured Client Projects</h2>
-        <p class="text-secondary">A selection of live WordPress, Shopify, and Next.js websites built and deployed for clients.</p>
+        <p class="text-secondary">Live commercial, e-commerce, corporate, NGO, and custom web applications built & deployed.</p>
         <div class="mt-3" id="filterButtons">
-          <button class="filter-btn active" data-filter="all">All Projects (14)</button>
-          <button class="filter-btn" data-filter="wordpress">WordPress (9)</button>
-          <button class="filter-btn" data-filter="shopify">Shopify (4)</button>
-          <button class="filter-btn" data-filter="nextjs">Next.js / React (1)</button>
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="wordpress">WordPress</button>
+          <button class="filter-btn" data-filter="shopify">Shopify</button>
+          <button class="filter-btn" data-filter="nextjs">Next.js / React</button>
+          <button class="filter-btn" data-filter="html">HTML / Bootstrap</button>
         </div>
       </div>
 
@@ -234,46 +310,50 @@
   <!-- Skills Section -->
   <section id="skills" class="py-5">
     <div class="container py-4 text-center">
-      <h2 class="fw-bold mb-2">Technical Skills & Tools</h2>
-      <p class="text-secondary mb-4">Core technologies I use to build fast, conversion-focused websites</p>
-      <div class="mx-auto" style="max-width: 850px;">
-        <span class="skill-chip"><i class="fa-brands fa-wordpress text-primary"></i> WordPress & Elementor Pro</span>
-        <span class="skill-chip"><i class="fa-brands fa-shopify text-success"></i> Shopify & Liquid Theme Customization</span>
+      <h2 class="fw-bold mb-2">Technical Skills & Stack</h2>
+      <p class="text-secondary mb-4">Core technologies I use to engineer fast, scalable, and conversion-focused websites</p>
+      <div class="mx-auto" style="max-width: 900px;">
+        <span class="skill-chip"><i class="fa-brands fa-wordpress text-bhagwa"></i> WordPress & Elementor Pro</span>
+        <span class="skill-chip"><i class="fa-brands fa-shopify text-success"></i> Shopify & Liquid Templates</span>
+        <span class="skill-chip"><i class="fa-solid fa-cart-shopping text-bhagwa"></i> WooCommerce & Donation Flows</span>
+        <span class="skill-chip"><i class="fa-brands fa-php text-primary"></i> PHP & MySQL Database</span>
         <span class="skill-chip"><i class="fa-brands fa-react text-info"></i> Next.js & React.js</span>
         <span class="skill-chip"><i class="fa-brands fa-js text-warning"></i> JavaScript (ES6+)</span>
-        <span class="skill-chip"><i class="fa-brands fa-bootstrap text-purple"></i> HTML5, CSS3 & Bootstrap 5</span>
-        <span class="skill-chip"><i class="fa-solid fa-plug text-danger"></i> Custom WP Plugins & UPI/QR Integration</span>
-        <span class="skill-chip"><i class="fa-solid fa-cart-shopping text-dark"></i> WooCommerce & GiveWP Donations</span>
-        <span class="skill-chip"><i class="fa-brands fa-git-alt text-danger"></i> Git, GitHub & Vercel Deployment</span>
-        <span class="skill-chip"><i class="fa-solid fa-gauge-high text-primary"></i> Speed Optimization & Technical SEO</span>
+        <span class="skill-chip"><i class="fa-brands fa-bootstrap text-bhagwa"></i> HTML5, CSS3 & Bootstrap 5</span>
+        <span class="skill-chip"><i class="fa-solid fa-plug text-danger"></i> Custom Plugins & Payment Gateways</span>
+        <span class="skill-chip"><i class="fa-brands fa-git-alt text-danger"></i> Git, GitHub & cPanel Hosting</span>
+        <span class="skill-chip"><i class="fa-solid fa-gauge-high text-bhagwa"></i> Page Speed & Technical SEO</span>
       </div>
     </div>
   </section>
 
   <!-- Experience Section -->
-  <section id="experience" class="py-5 bg-light">
+  <section id="experience" class="py-5 section-soft">
     <div class="container py-4" style="max-width: 900px;">
       <h2 class="fw-bold text-center mb-4">Work Experience</h2>
-      <div class="card border-0 shadow-sm rounded-4 p-4 mb-3">
+      
+      <div class="exp-card mb-3">
         <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
-          <h5 class="fw-bold mb-0">Web Developer — Sathilab (Delhi)</h5>
-          <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">Until Sept 2026</span>
+          <h5 class="fw-bold mb-0">Full Stack Web Developer — Sathilab.com</h5>
+          <span class="badge rounded-pill px-3 py-2" style="background: var(--bhagwa-soft); color: var(--bhagwa-dark);">Dec 2025 – Nov 2026</span>
         </div>
-        <p class="text-secondary mb-0">Managed end-to-end client website builds, full-site migrations, custom WordPress/Elementor layouts, and live server deployments.</p>
+        <p class="text-secondary mb-0">Developed and maintained responsive WordPress and Shopify websites, engineered custom themes and Shopify Liquid sections alongside MySQL database integration, and optimized site speed.</p>
       </div>
-      <div class="card border-0 shadow-sm rounded-4 p-4 mb-3">
+
+      <div class="exp-card mb-3">
         <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
-          <h5 class="fw-bold mb-0">Web Developer — Webfilaments (Gurgaon)</h5>
-          <span class="badge bg-secondary-subtle text-dark rounded-pill px-3 py-2">Mar 2025 – Aug 2025</span>
+          <h5 class="fw-bold mb-0">Website Developer — Webfilaments.com</h5>
+          <span class="badge bg-light text-dark border rounded-pill px-3 py-2">Feb 2025 – Nov 2025</span>
         </div>
-        <p class="text-secondary mb-0">Developed high-converting WordPress and Shopify e-commerce stores, custom product pages, and responsive front-end interfaces.</p>
+        <p class="text-secondary mb-0">Built and customized WordPress themes/plugins and Shopify Liquid storefronts across devices, creating custom UI sections using HTML, CSS, JavaScript, and Bootstrap.</p>
       </div>
-      <div class="card border-0 shadow-sm rounded-4 p-4">
+
+      <div class="exp-card">
         <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
-          <h5 class="fw-bold mb-0">Web Developer — SManik Technologies Pvt. Ltd. (New Delhi)</h5>
-          <span class="badge bg-secondary-subtle text-dark rounded-pill px-3 py-2">1.5 Years (Until Mar 2025)</span>
+          <h5 class="fw-bold mb-0">WordPress Developer — Smanik Technologies Pvt. Ltd.</h5>
+          <span class="badge bg-light text-dark border rounded-pill px-3 py-2">Aug 2023 – Jan 2025</span>
         </div>
-        <p class="text-secondary mb-0">Designed, customized, and maintained 150+ business, NGO, and e-commerce websites across WordPress and Shopify.</p>
+        <p class="text-secondary mb-0">Developed, customized, and maintained responsive WordPress websites using WordPress, JavaScript, HTML, and CSS while improving page load speed and cross-browser compatibility.</p>
       </div>
     </div>
   </section>
@@ -284,23 +364,41 @@
       <div class="contact-box">
         <div class="row g-4 align-items-center">
           <div class="col-lg-6">
-            <h2 class="fw-bold mb-3">Let's Build Your Next Website</h2>
+            <h2 class="fw-bold mb-3">Let's Work Together</h2>
             <p class="text-light opacity-75 mb-4">
-              Looking for a dedicated WordPress, Shopify, or Next.js developer for your team or upcoming project? Send a message or reach out directly via email.
+              Available as an <strong>Immediate Joiner</strong> for full-time roles or freelance web development projects. Connect directly via Phone, WhatsApp, Email, or LinkedIn.
             </p>
-            <div class="mb-3">
-              <i class="fa-solid fa-envelope text-primary me-2"></i>
+            <div class="mb-2">
+              <i class="fa-solid fa-phone text-bhagwa me-2"></i>
+              <a href="tel:+917409569805" class="text-white text-decoration-none fw-semibold">+91 7409569805</a>
+            </div>
+            <div class="mb-2">
+              <i class="fa-solid fa-envelope text-bhagwa me-2"></i>
               <a href="mailto:sashu0986@gmail.com" class="text-white text-decoration-none fw-semibold">sashu0986@gmail.com</a>
             </div>
-            <div class="mb-3">
-              <i class="fa-solid fa-location-dot text-primary me-2"></i>
-              <span>Delhi NCR, India (Available Remote & On-site)</span>
+            <div class="mb-4">
+              <i class="fa-solid fa-location-dot text-bhagwa me-2"></i>
+              <span>Delhi, India (Remote & On-site)</span>
             </div>
-            <div class="mt-4 p-3 rounded-3" style="background: rgba(255,255,255,0.08);">
-              <small class="text-info fw-semibold d-block">Note for Protected Shopify Demos:</small>
-              <small class="text-light opacity-75">For password-protected Shopify store previews, enter storefront password: <strong>1</strong></small>
+
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <a href="https://wa.me/917409569805" target="_blank" rel="noopener noreferrer" class="social-pill">
+                <i class="fa-brands fa-whatsapp text-success"></i> WhatsApp
+              </a>
+              <a href="https://www.linkedin.com/in/aashu-sharma369" target="_blank" rel="noopener noreferrer" class="social-pill">
+                <i class="fa-brands fa-linkedin text-info"></i> LinkedIn
+              </a>
+              <a href="https://github.com/ashu986" target="_blank" rel="noopener noreferrer" class="social-pill">
+                <i class="fa-brands fa-github"></i> GitHub
+              </a>
+            </div>
+
+            <div class="p-3 rounded-3" style="background: rgba(234, 88, 12, 0.15); border: 1px solid rgba(234, 88, 12, 0.4);">
+              <small class="fw-semibold d-block" style="color: #fdba74;">Shopify Storefront Preview Password:</small>
+              <small class="text-light opacity-75">For password-protected Shopify demos above, enter password: <strong>1</strong></small>
             </div>
           </div>
+
           <div class="col-lg-6">
             <form id="contactForm" class="bg-white text-dark p-4 rounded-4">
               <div class="mb-3">
@@ -312,10 +410,10 @@
                 <input type="email" id="senderEmail" class="form-control" placeholder="name@company.com" required />
               </div>
               <div class="mb-3">
-                <label class="form-label fw-semibold small">Project / Role Details</label>
-                <textarea id="senderMsg" class="form-control" rows="3" placeholder="Tell me about your website or job opportunity..." required></textarea>
+                <label class="form-label fw-semibold small">Project / Hiring Details</label>
+                <textarea id="senderMsg" class="form-control" rows="3" placeholder="Tell me about the role or website requirements..." required></textarea>
               </div>
-              <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold rounded-pill">
+              <button type="submit" class="btn btn-bhagwa w-100 py-2 fw-semibold rounded-pill">
                 Send Message via Email
               </button>
             </form>
@@ -325,9 +423,9 @@
     </div>
   </section>
 
-  <footer class="py-4 text-center text-secondary border-top">
+  <footer class="py-4 text-center text-secondary border-top" style="border-color: var(--bhagwa-border) !important;">
     <div class="container">
-      <small>© 2026 Ashu Sharma. Built with HTML5, Bootstrap 5 & Hosted on GitHub.</small>
+      <small>© 2026 Aashu Sharma. Built with HTML5, Bootstrap 5 & Hosted on GitHub.</small>
     </div>
   </footer>
 
@@ -337,15 +435,31 @@
         title: "Rishaal Industries",
         category: "nextjs",
         badge: "Next.js + Bootstrap",
-        desc: "Modern corporate & industrial web application built with Next.js, Bootstrap, and custom typography, deployed on Vercel.",
+        desc: "Corporate & industrial web platform engineered with Next.js, React, and Bootstrap, deployed on Vercel.",
         url: "https://rishaal-industries.vercel.app/",
+        note: ""
+      },
+      {
+        title: "International Gurjar Mahasabha",
+        category: "wordpress",
+        badge: "WordPress Portal",
+        desc: "National community and organization portal featuring leadership directories, events, news updates, and member outreach.",
+        url: "https://internationalgurjarmahasabha.com/",
+        note: ""
+      },
+      {
+        title: "Akhil Bharat Hindu Mahasabha",
+        category: "wordpress",
+        badge: "WordPress Portal",
+        desc: "Historical organization website built with structured content archives, announcements, and responsive navigation.",
+        url: "https://akhilbharathindumahasabha1915.org/",
         note: ""
       },
       {
         title: "Shop Karacus",
         category: "wordpress",
         badge: "WordPress / WooCommerce",
-        desc: "Full-featured e-commerce shopping platform with optimized product catalogs, responsive layout, and smooth checkout.",
+        desc: "Full-featured WooCommerce e-commerce store with optimized product catalogs, responsive UX, and smooth checkout.",
         url: "https://shopkaracus.com/",
         note: ""
       },
@@ -353,30 +467,30 @@
         title: "Nabin Chandra Foundation",
         category: "wordpress",
         badge: "WordPress / Elementor",
-        desc: "Non-profit organization portal highlighting social welfare initiatives, galleries, and community outreach programs.",
+        desc: "Non-profit organization portal highlighting social welfare initiatives, galleries, and community programs.",
         url: "https://nabinchandrafoundation.org/",
         note: ""
       },
       {
         title: "Balaji Quality Seeds",
         category: "wordpress",
-        badge: "WordPress",
-        desc: "Agricultural products and seed catalog website designed for easy distributor inquiries and product discovery.",
+        badge: "WordPress Commercial",
+        desc: "Agricultural products and seed catalog website designed for distributor inquiries and product discovery.",
         url: "https://balajiqualityseeds.com/",
         note: ""
       },
       {
         title: "Hariom Textile",
         category: "wordpress",
-        badge: "WordPress",
-        desc: "B2B and retail textile showcase website featuring fabric collections, brand story, and direct business inquiry flow.",
+        badge: "WordPress Commercial",
+        desc: "B2B and retail textile showcase website featuring fabric collections, brand story, and direct inquiry flow.",
         url: "https://hariomtextile.in/",
         note: ""
       },
       {
         title: "Bima Finserv",
         category: "wordpress",
-        badge: "WordPress",
+        badge: "WordPress Corporate",
         desc: "Financial and insurance advisory platform structured for lead generation, service clarity, and client trust.",
         url: "https://bimafinserv.com/",
         note: ""
@@ -384,16 +498,16 @@
       {
         title: "Shri Raghav Seva",
         category: "wordpress",
-        badge: "WordPress",
-        desc: "Charitable trust and spiritual service website with event updates, seva information, and mobile-first navigation.",
+        badge: "WordPress NGO",
+        desc: "Charitable trust and spiritual service website with event updates, seva information, and mobile-first layout.",
         url: "https://shriraghavseva.org/",
         note: ""
       },
       {
         title: "eVidya 360",
         category: "wordpress",
-        badge: "WordPress / EdTech",
-        desc: "Educational and digital learning platform built for course presentation, student onboarding, and fast loading.",
+        badge: "WordPress EdTech",
+        desc: "Educational and digital learning platform built for course presentation, student onboarding, and fast speed.",
         url: "https://evidya360.com/",
         note: ""
       },
@@ -401,14 +515,14 @@
         title: "Vysaakind Welfare Foundation",
         category: "wordpress",
         badge: "WordPress + Donations",
-        desc: "Dedicated cow-donation and welfare campaign portal featuring integrated donation workflows and impact storytelling.",
+        desc: "Dedicated cow-donation and welfare campaign portal featuring integrated donation workflows and impact stories.",
         url: "https://vysaakindwelfarefoundation.org/cow-donation/",
         note: ""
       },
       {
         title: "Nival Society",
         category: "wordpress",
-        badge: "WordPress",
+        badge: "WordPress NGO",
         desc: "Community and social development website with structured program pages and responsive design.",
         url: "https://nivalsociety.org/",
         note: ""
@@ -416,7 +530,7 @@
       {
         title: "DS Luxe",
         category: "shopify",
-        badge: "Shopify Store",
+        badge: "Shopify Liquid Store",
         desc: "Luxury fashion and lifestyle Shopify storefront with custom merchandising sections and sleek mobile UX.",
         url: "https://www.dsluxe.com/",
         note: "Store Password: 1"
@@ -424,15 +538,15 @@
       {
         title: "NextGen Dress",
         category: "shopify",
-        badge: "Shopify Store",
-        desc: "Apparel e-commerce store built on Shopify with modern collection filtering and conversion-optimized product pages.",
+        badge: "Shopify Liquid Store",
+        desc: "Apparel e-commerce store built on Shopify with modern collection filtering and conversion-focused product pages.",
         url: "https://nextgendress.myshopify.com/",
         note: "Store Password: 1"
       },
       {
         title: "Messed By Dress",
         category: "shopify",
-        badge: "Shopify Store",
+        badge: "Shopify Liquid Store",
         desc: "Contemporary clothing brand storefront customized for visual lookbooks, fast cart drawer, and mobile shoppers.",
         url: "https://www.messedbydress.com/",
         note: "Store Password: 1"
@@ -440,10 +554,18 @@
       {
         title: "Shine Fashion Pro",
         category: "shopify",
-        badge: "Shopify Store",
-        desc: "Custom-themed fashion retail store on Shopify featuring promotional banners, collection grids, and clean navigation.",
+        badge: "Shopify Liquid Store",
+        desc: "Custom-themed fashion retail store on Shopify featuring promotional banners, collection grids, and clean UI.",
         url: "https://shinefashionpro.myshopify.com/",
         note: "Store Password: 1"
+      },
+      {
+        title: "Developer Portfolio & UI Kit",
+        category: "html",
+        badge: "HTML5 + Bootstrap 5",
+        desc: "Custom responsive single-page web architecture built from scratch using semantic HTML5, CSS3 variables, and Bootstrap 5.",
+        url: "https://ashu986.github.io/portfolio/",
+        note: ""
       }
     ];
 
@@ -465,8 +587,8 @@
               <div class="p-4 d-flex flex-column flex-grow-1">
                 <h5 class="fw-bold mb-2">${project.title}</h5>
                 <p class="text-secondary small flex-grow-1 mb-3">${project.desc}</p>
-                ${project.note ? `<div class="mb-3"><span class="badge bg-warning-subtle text-dark border border-warning-subtle">${project.note}</span></div>` : ""}
-                <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary rounded-pill fw-semibold w-100">
+                ${project.note ? `<div class="mb-3"><span class="badge" style="background:#ffedd5; color:#9a3412; border:1px solid #fed7aa;">${project.note}</span></div>` : ""}
+                <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-bhagwa rounded-pill fw-semibold w-100">
                   Visit Live Site <i class="fa-solid fa-arrow-up-right-from-square ms-1 small"></i>
                 </a>
               </div>
