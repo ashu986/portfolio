@@ -131,7 +131,7 @@
     }
     .project-thumb {
       height: 200px;
-      background: #1c1917;
+      background: var(--bhagwa-soft);
       position: relative;
       overflow: hidden;
       border-bottom: 1px solid var(--bhagwa-border);
@@ -497,7 +497,7 @@
         badge: "Next.js + Bootstrap",
         desc: "Corporate & industrial web platform engineered with Next.js, React, and Bootstrap, deployed on Vercel.",
         url: "https://rishaal-industries.vercel.app/",
-        thumbOverride: "https://image.thum.io/get/width/800/crop/600/wait/3/https://rishaal-industries.vercel.app/",
+        customImage: "rishaal.jpg",
         note: ""
       },
       {
@@ -506,7 +506,7 @@
         badge: "WordPress Portal",
         desc: "National community and organization portal featuring leadership directories, events, news updates, and member outreach.",
         url: "https://internationalgurjarmahasabha.com/",
-        thumbOverride: "https://image.thum.io/get/width/800/crop/600/wait/3/https://internationalgurjarmahasabha.com/",
+        customImage: "gurjar.jpg",
         note: ""
       },
       {
@@ -563,7 +563,7 @@
         badge: "WordPress Portal",
         desc: "Historical organization website built with structured content archives, announcements, and responsive navigation.",
         url: "https://akhilbharathindumahasabha1915.org/",
-        thumbOverride: "https://image.thum.io/get/width/800/crop/600/wait/3/https://akhilbharathindumahasabha1915.org/",
+        customImage: "hindu.jpg",
         note: ""
       },
       {
@@ -640,7 +640,7 @@
 
       filtered.forEach(project => {
         const fallbackThumb = `https://s.wordpress.com/mshots/v1/${encodeURIComponent(project.url)}?w=600`;
-        const thumbUrl = project.thumbOverride ? project.thumbOverride : fallbackThumb;
+        const thumbUrl = project.customImage ? project.customImage : fallbackThumb;
 
         const card = `
           <div class="col-md-6 col-lg-4">
