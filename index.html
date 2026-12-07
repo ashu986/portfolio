@@ -65,7 +65,6 @@
       font-size: 0.85rem;
       display: inline-block;
     }
-    /* Bada aur prominent stat card */
     .stat-card {
       background: #ffffff;
       border: 1.5px solid var(--bhagwa-border);
@@ -132,7 +131,7 @@
     }
     .project-thumb {
       height: 200px;
-      background: var(--bhagwa-soft);
+      background: #1c1917;
       position: relative;
       overflow: hidden;
       border-bottom: 1px solid var(--bhagwa-border);
@@ -157,6 +156,7 @@
       font-weight: 600;
       padding: 4px 12px;
       border-radius: 50px;
+      z-index: 2;
     }
     .skill-chip {
       background: #ffffff;
@@ -203,7 +203,7 @@
       background: var(--bhagwa);
       color: #ffffff;
     }
-    /* Floating WhatsApp Button */
+    /* Fixed Floating WhatsApp Button */
     .whatsapp-float {
       position: fixed;
       bottom: 24px;
@@ -211,15 +211,15 @@
       background-color: #25d366;
       color: #ffffff;
       border-radius: 50px;
-      padding: 12px 20px;
+      padding: 13px 22px;
       font-weight: 700;
       font-size: 0.95rem;
       display: inline-flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
-      z-index: 9999;
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45);
+      z-index: 99999;
       transition: transform 0.25s ease, background-color 0.25s ease;
     }
     .whatsapp-float:hover {
@@ -471,7 +471,7 @@
     </div>
   </section>
 
-  <!-- Floating WhatsApp Button -->
+  <!-- Fixed Floating WhatsApp Button -->
   <a
     href="https://wa.me/917409569805?text=Hi%20Aashu,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect."
     target="_blank"
@@ -497,7 +497,7 @@
         badge: "Next.js + Bootstrap",
         desc: "Corporate & industrial web platform engineered with Next.js, React, and Bootstrap, deployed on Vercel.",
         url: "https://rishaal-industries.vercel.app/",
-        customImage: "rishaal.jpg",
+        thumbOverride: "https://image.thum.io/get/width/800/crop/600/wait/3/https://rishaal-industries.vercel.app/",
         note: ""
       },
       {
@@ -506,16 +506,7 @@
         badge: "WordPress Portal",
         desc: "National community and organization portal featuring leadership directories, events, news updates, and member outreach.",
         url: "https://internationalgurjarmahasabha.com/",
-        customImage: "gurjar.jpg",
-        note: ""
-      },
-      {
-        title: "Akhil Bharat Hindu Mahasabha",
-        category: "wordpress",
-        badge: "WordPress Portal",
-        desc: "Historical organization website built with structured content archives, announcements, and responsive navigation.",
-        url: "https://akhilbharathindumahasabha1915.org/",
-        customImage: "hindu.jpg",
+        thumbOverride: "https://image.thum.io/get/width/800/crop/600/wait/3/https://internationalgurjarmahasabha.com/",
         note: ""
       },
       {
@@ -564,6 +555,15 @@
         badge: "WordPress NGO",
         desc: "Charitable trust and spiritual service website with event updates, seva information, and mobile-first layout.",
         url: "https://shriraghavseva.org/",
+        note: ""
+      },
+      {
+        title: "Akhil Bharat Hindu Mahasabha",
+        category: "wordpress",
+        badge: "WordPress Portal",
+        desc: "Historical organization website built with structured content archives, announcements, and responsive navigation.",
+        url: "https://akhilbharathindumahasabha1915.org/",
+        thumbOverride: "https://image.thum.io/get/width/800/crop/600/wait/3/https://akhilbharathindumahasabha1915.org/",
         note: ""
       },
       {
@@ -639,15 +639,14 @@
       const filtered = filter === "all" ? projects : projects.filter(p => p.category === filter);
 
       filtered.forEach(project => {
-        const thumbUrl = project.customImage 
-          ? project.customImage 
-          : `https://s.wordpress.com/mshots/v1/${encodeURIComponent(project.url)}?w=600`;
+        const fallbackThumb = `https://s.wordpress.com/mshots/v1/${encodeURIComponent(project.url)}?w=600`;
+        const thumbUrl = project.thumbOverride ? project.thumbOverride : fallbackThumb;
 
         const card = `
           <div class="col-md-6 col-lg-4">
             <div class="project-card">
               <div class="project-thumb">
-                <img src="${thumbUrl}" alt="${project.title} Preview" loading="lazy" />
+                <img src="${thumbUrl}" onerror="this.onerror=null;this.src='${fallbackThumb}';" alt="${project.title} Preview" loading="lazy" />
                 <span class="platform-tag">${project.badge}</span>
               </div>
               <div class="p-4 d-flex flex-column flex-grow-1">
